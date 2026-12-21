@@ -28,6 +28,5 @@ const api = {
   obtener: (id) => peticion(`/vuelos/${id}`),
   crear: (vuelo) => peticion('/vuelos', 'POST', vuelo),
   actualizar: (id, vuelo) => peticion(`/vuelos/${id}`, 'PUT', vuelo),
-  eliminar: (id) => peticion(`/vuelos/${id}`, 'DELETE'),
-  estadisticas: () => peticion('/estadisticas')
+  eliminar: (id) => peticion(`/vuelos/${id}`, 'DELETE')
 };

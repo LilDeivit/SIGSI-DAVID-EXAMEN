@@ -53,26 +53,6 @@ async function cargarVuelos() {
   }
 }
 
-async function cargarEstadisticas() {
-  try {
-    const { data } = await api.estadisticas();
-    const lista = (filas) => `<ul>${filas.map(([n, c]) => `<li>${escapar(n)}: <b>${c}</b></li>`).join('')}</ul>`;
-    const tarjeta = (titulo, contenido) => `<div class="tarjeta">${titulo}${contenido}</div>`;
-
-    $('#estadisticas').innerHTML =
-      tarjeta('Total de vuelos', `<strong>${data.total_vuelos}</strong>`) +
-      tarjeta('Capacidad total', `<strong>${data.capacidad_total}</strong>`) +
-      tarjeta('Precio promedio', `<strong>$${Number(data.precio_promedio).toFixed(2)}</strong>`) +
-      tarjeta('Por estado', lista(Object.entries(data.por_estado).map(([e, c]) => [e.replace('_', ' '), c]))) +
-      tarjeta('Por aerolínea', lista(data.por_aerolinea.map((a) => [a.aerolinea, a.cantidad]))) +
-      tarjeta('Rutas frecuentes', lista(data.rutas_frecuentes.map((x) => [`${x.origen} → ${x.destino}`, x.cantidad])));
-  } catch (e) {
-    $('#estadisticas').textContent = 'No se pudieron cargar las estadísticas.';
-  }
-}
-
-const refrescar = () => Promise.all([cargarVuelos(), cargarEstadisticas()]);
-
 /* ---------- Formulario ---------- */
 function validar(v) {
   const e = {};
@@ -143,7 +123,7 @@ formVuelo.addEventListener('submit', async (evento) => {
     const r = idEditando ? await api.actualizar(idEditando, vuelo) : await api.crear(vuelo);
     cancelarEdicion();
     avisar(r.mensaje);
-    await refrescar();
+    await cargarVuelos();
   } catch (e) {
     mostrarErrores(e.errores);
     avisar(e.message, 'error');
@@ -162,7 +142,7 @@ $('#filas').addEventListener('click', async (evento) => {
     const r = await api.eliminar(id);
     if (idEditando === id) cancelarEdicion();
     avisar(r.mensaje);
-    await refrescar();
+    await cargarVuelos();
   } catch (e) {
     avisar(e.message, 'error');
   }
@@ -179,4 +159,4 @@ formFiltros.addEventListener('reset', () => { filtros = {}; pagina = 1; cargarVu
 $('#btnAnterior').addEventListener('click', () => { pagina--; cargarVuelos(); });
 $('#btnSiguiente').addEventListener('click', () => { pagina++; cargarVuelos(); });
 
-refrescar();
+cargarVuelos();

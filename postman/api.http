@@ -83,6 +83,3 @@ Content-Type: application/json
 
 ### Eliminar
 DELETE {{api}}/vuelos/12
-
-### Estadisticas
-GET {{api}}/estadisticas
