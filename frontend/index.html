@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Vuelos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Registro de Vuelos</h1>
+    <p>Catálogo de operaciones de la aerolínea</p>
+  </header>
+
+  <main>
+    <div id="mensaje" class="mensaje oculto" role="status" aria-live="polite"></div>
+
+    <section class="panel">
+      <h2>Estadísticas</h2>
+      <div id="estadisticas" class="tarjetas"></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="tituloForm">Nuevo vuelo</h2>
+      <form id="formVuelo" novalidate>
+        <div class="campos">
+          <label>Número de vuelo<input name="numero_vuelo" maxlength="6" placeholder="AA1234"><small></small></label>
+          <label>Aerolínea<input name="aerolinea" maxlength="60"><small></small></label>
+          <label>Origen (IATA)<input name="origen" maxlength="3" placeholder="UIO"><small></small></label>
+          <label>Destino (IATA)<input name="destino" maxlength="3" placeholder="GYE"><small></small></label>
+          <label>Fecha de salida<input name="fecha_salida" type="datetime-local"><small></small></label>
+          <label>Fecha de llegada<input name="fecha_llegada" type="datetime-local"><small></small></label>
+          <label>Estado
+            <select name="estado">
+              <option value="programado">Programado</option>
+              <option value="en_vuelo">En vuelo</option>
+              <option value="aterrizado">Aterrizado</option>
+              <option value="cancelado">Cancelado</option>
+            </select><small></small>
+          </label>
+          <label>Capacidad<input name="capacidad" type="number" min="1" max="1000" step="1"><small></small></label>
+          <label>Precio base (USD)<input name="precio_base" type="number" min="0" step="0.01"><small></small></label>
+        </div>
+        <button type="submit" id="btnGuardar">Guardar</button>
+        <button type="button" id="btnCancelar" class="secundario oculto">Cancelar</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Vuelos</h2>
+      <form id="formFiltros" class="filtros">
+        <label>Origen<input name="origen" maxlength="3"></label>
+        <label>Destino<input name="destino" maxlength="3"></label>
+        <label>Estado
+          <select name="estado">
+            <option value="">Todos</option>
+            <option value="programado">Programado</option>
+            <option value="en_vuelo">En vuelo</option>
+            <option value="aterrizado">Aterrizado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </label>
+        <label>Desde<input name="desde" type="date"></label>
+        <label>Hasta<input name="hasta" type="date"></label>
+        <button type="submit">Buscar</button>
+        <button type="reset" class="secundario">Limpiar</button>
+      </form>
+
+      <div id="cargando" class="spinner oculto" aria-label="Cargando"></div>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Vuelo</th><th>Aerolínea</th><th>Ruta</th><th>Salida</th><th>Llegada</th><th>Estado</th><th>Cap.</th><th>Precio</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+
+      <nav class="paginacion">
+        <button type="button" id="btnAnterior" class="secundario">Anterior</button>
+        <span id="infoPagina"></span>
+        <button type="button" id="btnSiguiente" class="secundario">Siguiente</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
