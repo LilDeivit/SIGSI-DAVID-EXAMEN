@@ -1,0 +1,88 @@
+@api = http://localhost:3000/api
+
+### Listar
+GET {{api}}/vuelos?page=1&limit=10
+
+### Filtrar
+GET {{api}}/vuelos?origen=UIO&estado=programado&desde=2026-12-20&hasta=2026-12-31
+
+### Obtener por id
+GET {{api}}/vuelos/1
+
+### Crear
+POST {{api}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "LA9001",
+  "aerolinea": "LATAM Airlines",
+  "origen": "UIO",
+  "destino": "GYE",
+  "fecha_salida": "2027-01-10 08:00",
+  "fecha_llegada": "2027-01-10 08:50",
+  "estado": "programado",
+  "capacidad": 174,
+  "precio_base": 72.5
+}
+
+### Crear con datos invalidos (400)
+POST {{api}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "X1",
+  "aerolinea": "LATAM Airlines",
+  "origen": "UIO",
+  "destino": "UIO",
+  "fecha_salida": "2027-01-10 08:00",
+  "fecha_llegada": "2027-01-10 08:50",
+  "estado": "programado",
+  "capacidad": 174,
+  "precio_base": 72.5
+}
+
+### Crear duplicado (409)
+POST {{api}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "LA1401",
+  "aerolinea": "LATAM Airlines",
+  "origen": "UIO",
+  "destino": "GYE",
+  "fecha_salida": "2027-01-10 08:00",
+  "fecha_llegada": "2027-01-10 08:50",
+  "estado": "programado",
+  "capacidad": 174,
+  "precio_base": 72.5
+}
+
+### Actualizar completo
+PUT {{api}}/vuelos/6
+Content-Type: application/json
+
+{
+  "numero_vuelo": "CM0208",
+  "aerolinea": "Copa Airlines",
+  "origen": "UIO",
+  "destino": "PTY",
+  "fecha_salida": "2027-01-10 08:00",
+  "fecha_llegada": "2027-01-10 08:50",
+  "estado": "programado",
+  "capacidad": 174,
+  "precio_base": 72.5
+}
+
+### Cambiar estado
+PATCH {{api}}/vuelos/6
+Content-Type: application/json
+
+{
+  "estado": "cancelado"
+}
+
+### Eliminar
+DELETE {{api}}/vuelos/12
+
+### Estadisticas
+GET {{api}}/estadisticas
