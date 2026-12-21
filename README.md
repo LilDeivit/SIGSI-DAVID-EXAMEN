@@ -11,11 +11,52 @@ Aplicación de tres capas: FrontEnd (HTML, CSS, JS), BackEnd (Node.js + Express)
 ├── frontend/           # Página web (HTML, CSS, JS)
 ├── database/           # schema.sql con datos de prueba
 ├── documentacion/      # Decisiones de diseño, explicación del backend y capturas
-├── docker-compose.yml  # Levanta las tres capas
+├── docker-compose.yml  # Levanta las tres capas desde el código
+├── docker-compose.hub.yml  # Levanta las imágenes de Docker Hub
 └── postman/            # Colección de Postman y api.http
 ```
 
-## Ejecutar con Docker (recomendado)
+## Cómo usarlo sin el código (Docker Hub)
+
+Solo se necesita Docker Desktop abierto y el archivo `docker-compose.hub.yml`.
+
+1. Crear una carpeta vacía y abrir PowerShell dentro.
+2. Descargar el compose:
+
+```powershell
+curl.exe -O https://raw.githubusercontent.com/LilDeivit/SIGSI-DAVID-EXAMEN/main/docker-compose.hub.yml
+```
+
+3. Crear en la misma carpeta un archivo `.env` con estas tres líneas (las claves las elige cada persona):
+
+```
+DB_USER=vuelos_app
+DB_PASSWORD=cambia_esta_clave
+DB_ROOT_PASSWORD=cambia_esta_otra_clave
+```
+
+4. Levantar el sistema (la primera vez tarda un par de minutos):
+
+```powershell
+docker compose -f docker-compose.hub.yml up -d
+```
+
+5. Abrir http://localhost:8090. La API queda en http://localhost:3000/api/vuelos.
+
+Para apagarlo: `docker compose -f docker-compose.hub.yml down`
+
+Si los puertos 3000, 3308 u 8090 están ocupados, apagar antes lo que los use.
+
+Imágenes: [vuelos-db](https://hub.docker.com/r/deivit67/vuelos-db), [vuelos-backend](https://hub.docker.com/r/deivit67/vuelos-backend), [vuelos-frontend](https://hub.docker.com/r/deivit67/vuelos-frontend).
+
+## Cómo usar la aplicación
+
+- **Registrar:** llenar el formulario y pulsar Guardar.
+- **Editar:** botón Editar de la fila, cambiar y pulsar Actualizar.
+- **Eliminar:** botón Eliminar y confirmar.
+- **Buscar:** filtrar por origen, destino, estado o fechas; Limpiar quita los filtros.
+
+## Ejecutar con Docker desde el código
 
 Requisito: Docker Desktop abierto.
 
