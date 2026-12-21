@@ -13,6 +13,8 @@ img { max-width: 100%; border: 1px solid #ccc; }
 <h1>API de Registro de Vuelos: decisiones de diseño</h1>
 <p>Aplicación para administrar el catálogo de vuelos de una aerolínea regional, sin duplicados ni datos incoherentes.</p>
 
+<p><b>Repositorio:</b> <a href="https://github.com/LilDeivit/SIGSI-DAVID-EXAMEN">https://github.com/LilDeivit/SIGSI-DAVID-EXAMEN</a></p>
+
 <h2>Arquitectura de tres capas</h2>
 <p><b>FrontEnd</b> (HTML, CSS y JS servidos con nginx, puerto 8090) → <b>BackEnd</b> (Node.js y Express, puerto 3000) → <b>Base de datos</b> (MySQL 8). Cada capa es un contenedor y se levantan juntas con Docker Compose. El backend espera a que MySQL esté listo antes de arrancar.</p>
 <p>El backend se divide en rutas, controladores, validadores y middlewares, para que cada archivo tenga una sola responsabilidad.</p>
