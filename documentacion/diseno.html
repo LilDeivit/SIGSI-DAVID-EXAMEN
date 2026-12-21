@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Decisiones de diseño</title>
+<style>
+@page { size: A4; margin: 14mm 16mm; }
+body { font-family: "Segoe UI", sans-serif; font-size: 10.5pt; line-height: 1.4; color: #111; margin: 0; }
+h1 { font-size: 17pt; margin: 0 0 4px; color: #0f3d6e; }
+h2 { font-size: 12pt; margin: 10px 0 4px; color: #0f3d6e; }
+p, ul { margin: 0 0 6px; } ul { padding-left: 18px; }
+figure { margin: 0; text-align: center; } figcaption { font-size: 8.5pt; color: #555; }
+img { max-width: 100%; border: 1px solid #ccc; }
+.dos { display: flex; gap: 10px; align-items: flex-start; }
+.salto { break-before: page; }
+</style></head><body>
+<h1>API de Registro de Vuelos: decisiones de diseño</h1>
+<p>Aplicación para administrar el catálogo de vuelos de una aerolínea regional, sin duplicados ni datos incoherentes.</p>
+
+<h2>Arquitectura de tres capas</h2>
+<p><b>FrontEnd</b> (HTML, CSS y JS servidos con nginx, puerto 8090) → <b>BackEnd</b> (Node.js y Express, puerto 3000) → <b>Base de datos</b> (MySQL 8). Cada capa es un contenedor y se levantan juntas con Docker Compose. El backend espera a que MySQL esté listo antes de arrancar.</p>
+<p>El backend se divide en rutas, controladores, validadores y middlewares, para que cada archivo tenga una sola responsabilidad.</p>
+
+<h2>Decisiones principales</h2>
+<ul>
+<li><b>Validación en tres niveles:</b> el formulario avisa al instante, el servidor vuelve a validar (no confía en el cliente) y la tabla tiene restricciones UNIQUE y CHECK.</li>
+<li><b>Seguridad:</b> consultas con parámetros contra inyección SQL, texto escapado antes de mostrarlo y credenciales en archivos .env.</li>
+<li><b>Conexiones:</b> un pool reutiliza hasta 10 conexiones.</li>
+<li><b>Errores centralizados:</b> siempre responden {ok, mensaje, errores} con 400, 404, 409 o 500.</li>
+<li><b>PUT y PATCH:</b> PUT reemplaza el vuelo completo; PATCH cambia solo lo enviado, por ejemplo el estado.</li>
+<li><b>Paginación en el servidor:</b> la lista se ordena por fecha de salida y se entrega por páginas, así no crece sin límite.</li>
+<li><b>Fechas:</b> se guardan como DATETIME, en la hora local del aeropuerto escrita por el usuario, sin conversiones de zona horaria.</li>
+</ul>
+
+<h2>Modelo de datos</h2>
+<p>Una tabla <b>vuelos</b>: id, numero_vuelo (único), aerolinea, origen, destino, fecha_salida, fecha_llegada, estado, capacidad, precio_base y creado_en. Tiene un índice por fecha de salida.</p>
+
+<h2>Limitaciones</h2>
+<ul>
+<li>No hay inicio de sesión: cualquiera con acceso a la red puede modificar vuelos.</li>
+<li>Los códigos IATA se validan por formato (3 letras), no contra la lista oficial.</li>
+<li>No se guardan las horas reales de salida y llegada, así que no se calcula la puntualidad.</li>
+</ul>
+
+<div class="salto"></div>
+<h2>Capturas</h2>
+<figure><img src="capturas/1_estadisticas_formulario.png" style="width:66%"><figcaption>Estadísticas y formulario</figcaption></figure>
+<figure><img src="capturas/2_listado_filtros.png" style="width:66%"><figcaption>Listado con filtros y paginación</figcaption></figure>
+<div class="dos">
+<figure style="flex:3"><img src="capturas/3_validacion.png"><figcaption>Validación en el cliente</figcaption></figure>
+<figure style="flex:1"><img src="capturas/4_movil.png"><figcaption>Vista en celular</figcaption></figure>
+</div>
+</body></html>
