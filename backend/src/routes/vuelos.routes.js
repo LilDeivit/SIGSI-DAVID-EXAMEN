@@ -4,7 +4,6 @@ const c = require('../controllers/vuelos.controller');
 // Express 4 no captura errores de funciones async: esta envoltura los manda al manejador
 const envolver = (fn) => (req, res, next) => fn(req, res).catch(next);
 
-router.get('/estadisticas', envolver(c.estadisticas));
 router.get('/vuelos', envolver(c.listar));
 router.get('/vuelos/:id', envolver(c.obtener));
 router.post('/vuelos', envolver(c.crear));

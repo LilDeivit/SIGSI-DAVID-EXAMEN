@@ -4,7 +4,7 @@ header { background: #0f3d6e; color: #fff; padding: 18px 24px; }
 main { max-width: 1150px; margin: 0 auto; padding: 16px; }
 .panel { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px #0002; }
 h2 { font-size: 1.1rem; margin-bottom: 12px; }
-.campos, .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
 label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; }
 input, select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; font-weight: 400; min-width: 0; }
@@ -14,9 +14,6 @@ button { background: #1d4ed8; color: #fff; border: 0; border-radius: 6px; paddin
 button:disabled { opacity: .5; cursor: default; }
 button.secundario { background: #64748b; }
 button.peligro { background: #dc2626; }
-.tarjeta { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
-.tarjeta strong { display: block; font-size: 1.5rem; color: #0f3d6e; }
-.tarjeta ul { list-style: none; font-size: .85rem; margin-top: 4px; }
 .tabla-scroll { overflow: auto; max-height: 480px; }
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }

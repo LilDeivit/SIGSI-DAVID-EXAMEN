@@ -90,21 +90,4 @@ async function eliminar(req, res) {
   res.json({ ok: true, mensaje: `Vuelo ${vuelo.numero_vuelo} eliminado` });
 }
 
-async function estadisticas(req, res) {
-  const [[resumen]] = await pool.query(`
-    SELECT COUNT(*) AS total_vuelos,
-           CAST(COALESCE(SUM(capacidad), 0) AS UNSIGNED) AS capacidad_total,
-           ROUND(COALESCE(AVG(precio_base), 0), 2) AS precio_promedio
-    FROM vuelos`);
-  const [estados] = await pool.query('SELECT estado, COUNT(*) AS cantidad FROM vuelos GROUP BY estado');
-  const [aerolineas] = await pool.query('SELECT aerolinea, COUNT(*) AS cantidad FROM vuelos GROUP BY aerolinea ORDER BY cantidad DESC, aerolinea');
-  const [rutas] = await pool.query(`SELECT origen, destino, COUNT(*) AS cantidad FROM vuelos
-    GROUP BY origen, destino ORDER BY cantidad DESC, origen, destino LIMIT 5`);
-
-  // Los estados sin vuelos también aparecen, con 0
-  const por_estado = Object.fromEntries(ESTADOS.map((e) => [e, estados.find((f) => f.estado === e)?.cantidad ?? 0]));
-
-  res.json({ ok: true, data: { ...resumen, por_estado, por_aerolinea: aerolineas, rutas_frecuentes: rutas } });
-}
-
-module.exports = { listar, obtener, crear, actualizar, modificar, eliminar, estadisticas };
+module.exports = { listar, obtener, crear, actualizar, modificar, eliminar };
