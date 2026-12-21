@@ -12,7 +12,7 @@ Aplicación de tres capas: FrontEnd (HTML, CSS, JS), BackEnd (Node.js + Express)
 ├── database/           # schema.sql con datos de prueba
 ├── documentacion/      # Decisiones de diseño, explicación del backend y capturas
 ├── docker-compose.yml  # Levanta las tres capas
-└── api.http            # Peticiones de prueba (también en la colección de Postman)
+└── postman/            # Colección de Postman y api.http
 ```
 
 ## Ejecutar con Docker (recomendado)
@@ -32,6 +32,14 @@ Requisito: Docker Desktop abierto.
 - Ver errores: `docker compose logs backend`
 - Apagar: `docker compose down`
 - Volver a los datos de prueba (borra lo guardado): `docker compose down -v` y luego `docker compose up -d`
+
+## Ver la base en MySQL Workbench
+
+Con los contenedores encendidos, crear una conexión con Hostname `127.0.0.1`, Port `3308`, Username igual a `DB_USER` y la clave `DB_PASSWORD` del archivo `.env`. Luego:
+
+```sql
+SELECT * FROM vuelos_db.vuelos ORDER BY fecha_salida;
+```
 
 ## Ejecutar sin Docker
 
@@ -59,7 +67,6 @@ Requisito: Docker Desktop abierto.
 | PUT | `/api/vuelos/:id` | Reemplaza todo el vuelo | 200 | 400, 404, 409 |
 | PATCH | `/api/vuelos/:id` | Cambia solo lo enviado | 200 | 400, 404, 409 |
 | DELETE | `/api/vuelos/:id` | Elimina | 200 | 404 |
-| GET | `/api/estadisticas` | Totales, por estado, por aerolínea y rutas | 200 | |
 
 Filtros de la lista: `origen`, `destino`, `estado`, `desde`, `hasta` (AAAA-MM-DD, sobre la fecha de salida), `page`, `limit`.
 
@@ -68,7 +75,6 @@ Filtros de la lista: `origen`, `destino`, `estado`, `desde`, `hasta` (AAAA-MM-DD
 ```
 GET /api/vuelos?origen=UIO&estado=programado&desde=2026-12-20&hasta=2026-12-31&page=1&limit=10
 GET /api/vuelos/1
-GET /api/estadisticas
 DELETE /api/vuelos/1
 PATCH /api/vuelos/6      {"estado": "cancelado"}
 ```
@@ -94,4 +100,4 @@ Respuesta de error:
 { "ok": false, "mensaje": "Datos no válidos", "errores": { "destino": "Debe ser distinto del origen" } }
 ```
 
-Todas las peticiones están en `api.http` y en `Vuelos.postman_collection.json`.
+Todas las peticiones están en la carpeta `postman/`: la colección `Vuelos.postman_collection.json` (en Postman: Import) y `api.http`.
