@@ -1,7 +1,12 @@
 ﻿# SIGSI-DAVID-EXAMEN
 
+## Estructura del Proyecto
+```text
+SIGSI_DAVID_JS/
 │
 ├── index.html       # Interfaz principal de usuario
+├──css/
+│   └── estilos.css       # Estilos del sistema
 ├── js/
-│   └── app.js       # Logica completa del sistema y funciones flecha
-└── README.md        # Documentacion tecnica del proyecto
+│   └── app.js       # Metodos HTTP
+└── README.md        # Instrucciones 
