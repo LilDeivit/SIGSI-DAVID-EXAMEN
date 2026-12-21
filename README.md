@@ -1,6 +1,6 @@
 ﻿# SIGSI-DAVID-EXAMEN
 
-## Estructura del Proyecto
+## Estructura del Examen
 ```text
 SIGSI_DAVID_JS/
 │
